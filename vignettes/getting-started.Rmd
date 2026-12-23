@@ -19,8 +19,9 @@ classical, auditable image processing that runs entirely on your computer.
 
 ```{r, eval = FALSE}
 install.packages("BiocManager")
-BiocManager::install("wilhanvalasco/LeafInjuryR")   # installs EBImage too
-install.packages(c("shiny", "bslib", "DT"))          # graphical interface
+BiocManager::install("EBImage")               # dependency from Bioconductor
+install.packages("LeafInjuryR")               # from CRAN
+install.packages(c("shiny", "bslib", "DT"))   # optional: graphical interface
 ```
 
 ## The six functions

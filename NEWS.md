@@ -1,3 +1,15 @@
+# LeafInjuryR 0.2.3
+
+Maintenance release following the CRAN publication of version 0.2.2.
+Analysis results are unchanged.
+
+- `plot()` for validation results saves and restores only the graphical
+  parameters it changes, instead of `par(no.readonly = TRUE)`.
+- New regression test: examples, vignettes and demos do not use `on.exit()`
+  or `par(no.readonly = TRUE)`, as requested by CRAN.
+- Documentation: installation instructions now use the CRAN release, and the
+  README includes the CRAN page, the package DOI and a BibTeX entry.
+
 # LeafInjuryR 0.2.2
 
 CRAN resubmission addressing the comments of the review of version 0.2.1.

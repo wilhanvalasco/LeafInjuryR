@@ -128,9 +128,10 @@ plot.leaf_validation <- function(x, ...) {
     graphics::plot.new(); graphics::text(0.5, 0.5, x$note); return(invisible(x))
   }
   maps <- Filter(Negate(is.null), x$comparison[c("leaf", "injury")])
-  oldpar <- graphics::par(no.readonly = TRUE)
+  # `mar` is listed so that the change made for the legend is also undone
+  oldpar <- graphics::par(mfrow = c(1, length(maps)), oma = c(2, 0, 0, 0),
+                          mar = graphics::par("mar"))
   on.exit(graphics::par(oldpar), add = TRUE)
-  graphics::par(mfrow = c(1, length(maps)), oma = c(2, 0, 0, 0))
   cols <- validation_colors()
   for (nm in names(maps)) {
     plot_leaf_image(comparison_overlay(x$comparison$image, maps[[nm]]),

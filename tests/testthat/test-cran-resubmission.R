@@ -205,3 +205,15 @@ test_that("Shiny app object can be built without changing global options", {
   expect_identical(getwd(), wd)
   expect_identical(options()[names(opts)], opts)
 })
+
+test_that("examples, vignettes and demos reset par()/options() without on.exit()", {
+  # on.exit() has no effect outside a function; CRAN asks for
+  # `oldpar <- par(mfrow = c(1, 2)); ...; par(oldpar)` in user-facing code
+  bad <- "on\\.exit\\(|par\\(no\\.readonly"
+  rd <- tools::Rd_db("LeafInjuryR")
+  ex <- unlist(lapply(rd, function(x) utils::capture.output(tools::Rd2ex(x))))
+  expect_false(any(grepl(bad, ex)))
+  dirs <- c(system.file("doc", package = "LeafInjuryR"), system.file("demo", package = "LeafInjuryR"))
+  files <- list.files(dirs[nzchar(dirs)], pattern = "[.](R|Rmd)$", full.names = TRUE)
+  for (f in files) expect_false(any(grepl(bad, readLines(f, warn = FALSE))), info = basename(f))
+})

@@ -10,10 +10,14 @@
 </p>
 
 <p align="center">
+  <a href="https://CRAN.R-project.org/package=LeafInjuryR"><img src="https://img.shields.io/cran/v/LeafInjuryR?style=flat-square&label=CRAN&color=19A765" alt="CRAN version"></a>
+  <a href="https://doi.org/10.32614/CRAN.package.LeafInjuryR"><img src="https://img.shields.io/badge/DOI-10.32614%2FCRAN.package.LeafInjuryR-1768C7?style=flat-square" alt="DOI: 10.32614/CRAN.package.LeafInjuryR"></a>
+</p>
+
+<p align="center">
   <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-%E2%89%A5%204.2-276DC3?style=flat-square&logo=r&logoColor=white" alt="R >= 4.2"></a>
   <a href="https://bioconductor.org/packages/EBImage/"><img src="https://img.shields.io/badge/Bioconductor-EBImage-87B13F?style=flat-square" alt="EBImage"></a>
   <a href="https://shiny.posit.co/"><img src="https://img.shields.io/badge/Shiny-app-1F65CC?style=flat-square" alt="Shiny"></a>
-  <img src="https://img.shields.io/badge/version-0.2.2-19A765?style=flat-square" alt="version 0.2.2">
   <img src="https://img.shields.io/badge/license-GPL--3-44545A?style=flat-square" alt="GPL-3">
 </p>
 
@@ -81,46 +85,41 @@ Standardized image acquisition is essential for accurate leaf segmentation and r
 
 ## Installation
 
-LeafInjuryR depends on [EBImage](https://bioconductor.org/packages/EBImage/),
-distributed through Bioconductor. Install it first, then the package from GitHub.
+LeafInjuryR is available on [CRAN](https://CRAN.R-project.org/package=LeafInjuryR).
+It depends on [EBImage](https://bioconductor.org/packages/EBImage/), which is
+distributed through Bioconductor, so install EBImage first.
 
 ```r
-# Restart R/RStudio before installing (especially on Windows).
-# Each step installs a package only if it is not already available.
+# 1. EBImage, from Bioconductor
+install.packages("BiocManager")
+BiocManager::install("EBImage", ask = FALSE, update = FALSE)
 
-# 1. Installation helpers
-for (pkg in c("BiocManager", "remotes")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg)
-  }
-}
+# 2. LeafInjuryR, from CRAN
+install.packages("LeafInjuryR")
 
-# 2. EBImage from Bioconductor, without updating other packages
-if (!requireNamespace("EBImage", quietly = TRUE)) {
-  BiocManager::install("EBImage", ask = FALSE, update = FALSE)
-}
+# 3. Optional: packages used by the graphical interface
+install.packages(c("shiny", "bslib", "DT"))
+```
 
-# 3. LeafInjuryR and its mandatory dependencies
-if (!requireNamespace("LeafInjuryR", quietly = TRUE)) {
-  remotes::install_github(
-    "wilhanvalasco/LeafInjuryR",
-    dependencies = NA,
-    upgrade = "never"
-  )
-}
+Then open the app:
 
-# 4. Optional: graphical interface dependencies
-for (pkg in c("shiny", "bslib", "DT")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg)
-  }
-}
-
+```r
 library(LeafInjuryR)
 run_leafinjury_app()
 ```
 
-On Windows, if a package DLL is locked (for example `cli.dll`), close all R sessions and restart RStudio before retrying. The message `Installation paths not writeable` may refer to the system R library under `Program Files`; installing to your personal R library normally avoids administrator access. Do not select `a` to update all packages when prompted.
+### Development version
+
+To use the latest changes before they reach CRAN, install from GitHub (after step 1):
+
+```r
+install.packages("remotes")
+remotes::install_github("wilhanvalasco/LeafInjuryR", dependencies = NA, upgrade = "never")
+```
+
+### Windows
+
+Restart R or RStudio before installing. If a package DLL is locked (for example `cli.dll`), close all R sessions and restart RStudio before retrying. The message `Installation paths not writeable` may refer to the system R library under `Program Files`; installing to your personal R library normally avoids administrator access. Do not select `a` to update all packages when prompted.
 
 
 <br>
@@ -322,9 +321,22 @@ classification methods, thresholds, crop, scale and any manual corrections.
 
 ## Citation
 
-```r
-citation("LeafInjuryR")
+Santos, W. V. dos, & Coutinho, W. B. G. (2026). *LeafInjuryR: Quantification of
+Visual Leaf Injury Patterns from Digital Images*. R package version 0.2.2.
+<https://doi.org/10.32614/CRAN.package.LeafInjuryR>
+
+```bibtex
+@Manual{LeafInjuryR,
+  title  = {LeafInjuryR: Quantification of Visual Leaf Injury Patterns from Digital Images},
+  author = {{dos Santos}, Wilhan Valasco and Coutinho, Walter Baida Garcia},
+  year   = {2026},
+  note   = {R package version 0.2.2},
+  doi    = {10.32614/CRAN.package.LeafInjuryR},
+  url    = {https://CRAN.R-project.org/package=LeafInjuryR}
+}
 ```
+
+For the version installed on your computer, run `citation("LeafInjuryR")`.
 
 Package authors: Wilhan Valasco dos Santos (author and maintainer) and
 Walter Baida Garcia Coutinho (author).
