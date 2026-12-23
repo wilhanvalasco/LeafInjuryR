@@ -328,7 +328,7 @@ Visual Leaf Injury Patterns from Digital Images*. R package version 0.2.2.
 ```bibtex
 @Manual{LeafInjuryR,
   title  = {LeafInjuryR: Quantification of Visual Leaf Injury Patterns from Digital Images},
-  author = {{dos Santos}, Wilhan Valasco and Coutinho, Walter Baida Garcia},
+  author = {dos Santos, Wilhan Valasco and Coutinho, Walter Baida Garcia},
   year   = {2026},
   note   = {R package version 0.2.2},
   doi    = {10.32614/CRAN.package.LeafInjuryR},
